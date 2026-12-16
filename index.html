@@ -545,6 +545,16 @@
             min-height: 200px;
         }
 
+        .b24-form-container input[type="number"]::-webkit-inner-spin-button,
+        .b24-form-container input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .b24-form-container input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
         .popup-card .b24-form {
             font-family: 'Inter', sans-serif !important;
         }
@@ -1743,7 +1753,7 @@
 
                             if (!rawPhone || rawPhone.length < 10) {
                                 sendStatus.className = 'wa-status-badge show error';
-                                sendStatus.innerText = '⚠️ Please enter a valid 10-digit mobile number above.';
+                                sendStatus.innerText = 'Please enter a valid 10-digit mobile number above.';
                                 if (phoneInput) phoneInput.focus();
                                 return;
                             }
@@ -1774,13 +1784,13 @@
                                     startCountdown(sendBtn);
                                 } else {
                                     sendStatus.className = 'wa-status-badge show error';
-                                    sendStatus.innerText = '❌ ' + (result.message || 'Failed to dispatch WhatsApp OTP.');
+                                    sendStatus.innerText = (result.message || 'Failed to dispatch WhatsApp OTP.');
                                     sendBtn.disabled = false;
                                 }
                             } catch (err) {
                                 console.error('OTP Send error:', err);
                                 sendStatus.className = 'wa-status-badge show error';
-                                sendStatus.innerText = '❌ Network error: ' + (err.message || 'Could not reach server.');
+                                sendStatus.innerText = 'Network error: ' + (err.message || 'Could not reach server.');
                                 sendBtn.disabled = false;
                             }
                         });
@@ -1793,7 +1803,7 @@
 
                             if (!enteredOtp) {
                                 verifyStatus.className = 'wa-status-badge show error';
-                                verifyStatus.innerText = '⚠️ Please enter the code received on WhatsApp.';
+                                verifyStatus.innerText = 'Please enter the code received on WhatsApp.';
                                 if (otpInput) otpInput.focus();
                                 return;
                             }
@@ -1831,13 +1841,13 @@
                                 } else {
                                     verifyBtn.disabled = false;
                                     verifyStatus.className = 'wa-status-badge show error';
-                                    verifyStatus.innerText = '❌ ' + (result.message || 'Incorrect OTP code. Please check WhatsApp.');
+                                    verifyStatus.innerText = (result.message || 'Incorrect OTP code. Please check WhatsApp.');
                                     if (otpInput) otpInput.focus();
                                 }
                             } catch (err) {
                                 verifyBtn.disabled = false;
                                 verifyStatus.className = 'wa-status-badge show error';
-                                verifyStatus.innerText = '❌ Error verifying OTP code.';
+                                verifyStatus.innerText = 'Error verifying OTP code.';
                             }
                         });
 
@@ -1849,7 +1859,7 @@
                                 if (!isOtpVerified) {
                                     e.preventDefault();
                                     e.stopPropagation();
-                                    alert('⚠️ Please verify your mobile number with WhatsApp OTP before submitting.');
+                                    alert('Please verify your mobile number with WhatsApp OTP before submitting.');
                                     if (otpInput) {
                                         otpInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
                                         otpInput.focus();

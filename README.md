@@ -6,13 +6,14 @@ Official website for **SNS College of Pharmacy**, Coimbatore.
 
 This is a static HTML/CSS/JS site. You can serve it locally using any static file server from the project root (`e:\website\SNS-College-of-Pharmacy`):
 
-### Option 1: Python (Recommended)
+### Option 1: Python Dev Server (Recommended — supports OTP `POST` endpoints)
 
 ```powershell
-python -m http.server 8000
+python server.py
 ```
 
 Then open [http://localhost:8000](http://localhost:8000) in your browser.
+*(Note: `python -m http.server` does not support `POST` requests and will return `501 Unsupported method ('POST')` for `/api/send-otp.php`.)*
 
 ### Option 2: Node.js (`serve`)
 
