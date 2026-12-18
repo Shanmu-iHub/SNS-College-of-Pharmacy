@@ -83,7 +83,7 @@ class PharmacyHandler(http.server.SimpleHTTPRequestHandler):
             req = urllib.request.Request(
                 f"{base_url}/messages/send",
                 data=payload,
-                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
                 method="POST",
             )
             try:
@@ -132,7 +132,7 @@ class PharmacyHandler(http.server.SimpleHTTPRequestHandler):
             req = urllib.request.Request(
                 f"{base_url}/messages/send",
                 data=payload,
-                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"},
                 method="POST",
             )
             try:
